@@ -420,7 +420,7 @@ function translateStaticText(){
  if(!languagePhraseIndex){languagePhraseIndex={};Object.keys(staticPhraseKeys).forEach(function(uk){const key=staticPhraseKeys[uk];languagePhraseIndex[uk]=key;['en','pl','ru'].forEach(function(lang){const phrase=TRADEUP_LANG[lang][key];if(phrase)languagePhraseIndex[phrase]=key})})}
  const walker=document.createTreeWalker(document.body,4);let node;
  while(node=walker.nextNode()){
-  if(!node.parentElement||['SCRIPT','STYLE'].includes(node.parentElement.tagName))continue;
+  if(!node.parentElement||['SCRIPT','STYLE'].includes(node.parentElement.tagName)||node.parentElement.closest('.brand'))continue;
   const raw=node.nodeValue,core=raw.trim(),key=languagePhraseIndex[core];if(!key)continue;
   node.nodeValue=raw.replace(core,tr(key))
  }
